@@ -1,0 +1,620 @@
+<!doctype html>
+
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MZ Travel | وكالة سفر وسياحة</title>
+  <meta name="description" content="MZ Travel - تأشيرات، سفر وسياحة، حج وعمرة، دراسة بالخارج. تجربة ملكية وأنيقة مع انيميشن وتعدد لغات وبحث." />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --royal:#0b132b;        /* Navy Royal */
+      --mid:#1c2541;          /* Deep Slate */
+      --ink:#3a506b;          /* Steel */
+      --gold:#d4af37;         /* Royal Gold */
+      --gold-2:#f1d689;       /* Soft Gold */
+      --ivory:#f7f5ef;        /* Ivory */
+      --text:#f8fafc;         /* Near-White */
+      --muted:#98a2b3;        /* Muted Grey */
+      --success:#30b67d;
+      --error:#ef4444;
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    html{scroll-behavior:smooth}
+    body{margin:0;background:linear-gradient(180deg,var(--royal),var(--mid));color:var(--text);font-family:'Cairo',system-ui,-apple-system,Segoe UI,Roboto;}
+    [lang="en"] body{font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1200px,92%);margin-inline:auto}/* Navbar */
+.navbar{position:sticky;top:0;z-index:50;-webkit-backdrop-filter:saturate(140%) blur(8px);backdrop-filter:saturate(140%) blur(8px);background:rgba(11,19,43,.6);border-bottom:1px solid rgba(212,175,55,.18)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
+.logo{width:42px;height:42px;border-radius:12px;background:radial-gradient(120% 120% at 10% 10%,var(--gold-2),var(--gold));box-shadow:inset 0 1px 3px rgba(255,255,255,.35), 0 8px 24px rgba(212,175,55,.25)}
+.nav-links{display:flex;gap:22px;align-items:center}
+.nav-links a{opacity:.9}
+.nav-cta{display:flex;gap:10px;align-items:center}
+.btn{padding:10px 16px;border-radius:14px;border:1px solid rgba(212,175,55,.35);background:linear-gradient(180deg,rgba(212,175,55,.2),rgba(212,175,55,.05));color:var(--gold-2);font-weight:700;transition:.25s;}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn-solid{background:linear-gradient(180deg,var(--gold),#b9922e);color:#1b1b1b;border-color:transparent}
+.btn-icon{display:inline-flex;gap:8px;align-items:center}
+.hamburger{display:none;width:40px;height:40px;border-radius:12px;border:1px solid rgba(212,175,55,.35);background:transparent}
+
+/* Mobile menu */
+.mobile{display:none;}
+.mobile.open{display:block;background:rgba(11,19,43,.95);border-bottom:1px solid rgba(212,175,55,.18)}
+.mobile a{display:block;padding:14px 0;border-top:1px solid rgba(255,255,255,.06)}
+
+/* Hero */
+.hero{position:relative;isolation:isolate}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(1200px 500px at 80% -50%,rgba(212,175,55,.25),transparent),radial-gradient(900px 400px at 10% -20%,rgba(241,214,137,.18),transparent);z-index:-1}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;padding:70px 0 90px;align-items:center}
+.eyebrow{font-weight:800;color:var(--gold-2);letter-spacing:1px;text-transform:uppercase;font-size:12px}
+.headline{font-size:clamp(28px,5vw,56px);line-height:1.1;margin:10px 0 16px;font-weight:800}
+.sub{color:var(--ivory);opacity:.88;max-width:60ch}
+.hero-img{aspect-ratio:4/3;border-radius:24px;background:linear-gradient(135deg,rgba(212,175,55,.18),rgba(58,80,107,.25)), url('https://images.unsplash.com/photo-1502920917128-1aa500764ce7?q=80&w=1600&auto=format&fit=crop') center/cover;box-shadow:var(--shadow);border:1px solid rgba(212,175,55,.25)}
+.hero-ctas{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.badges{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.badge{padding:6px 10px;border-radius:999px;border:1px solid rgba(241,214,137,.45);font-size:12px;opacity:.9}
+
+/* Sections */
+section{padding:70px 0;border-top:1px solid rgba(255,255,255,.06)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.sec-title{font-size:clamp(20px,3.5vw,34px);font-weight:800}
+.sec-sub{max-width:60ch;color:var(--ivory);opacity:.8}
+
+/* Services */
+.grid{display:grid;gap:18px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{position:relative;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);padding:18px;overflow:hidden;transition:.3s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card .icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:radial-gradient(140% 140% at 30% 20%,var(--gold-2),var(--gold));box-shadow:inset 0 1px 2px rgba(255,255,255,.4)}
+.card h3{margin:12px 0 6px;font-size:18px}
+.card p{opacity:.9}
+.card a.more{display:inline-flex;gap:8px;align-items:center;margin-top:10px;color:var(--gold-2)}
+
+/* Packages */
+.pkg{display:flex;flex-direction:column;gap:12px}
+.pkg .thumb{aspect-ratio:16/10;border-radius:16px;background:linear-gradient(135deg,rgba(241,214,137,.18),rgba(58,80,107,.25));border:1px solid rgba(212,175,55,.25)}
+.price{font-weight:800;color:var(--gold-2)}
+
+/* Timeline (Hajj/Umrah) */
+.timeline{position:relative;margin-top:10px}
+.timeline::before{content:'';position:absolute;inset-inline-start:18px;top:0;bottom:0;width:2px;background:linear-gradient(var(--gold),transparent)}
+.step{display:grid;grid-template-columns:40px 1fr;gap:12px;margin:12px 0}
+.num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--gold),#b9922e);color:#141414;font-weight:800}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{padding:20px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);text-align:center}
+.stat .val{font-size:34px;font-weight:800;color:var(--gold-2)}
+
+/* Testimonials */
+.quote{font-style:italic;opacity:.9}
+
+/* Contact */
+form{display:grid;gap:12px}
+input,select,textarea{background:#0e1733;border:1px solid rgba(255,255,255,.12);color:var(--text);padding:12px 14px;border-radius:14px;outline:none}
+textarea{min-height:120px;resize:vertical}
+.note{font-size:12px;opacity:.75}
+
+/* Footer */
+footer{padding:30px 0;border-top:1px solid rgba(255,255,255,.06);opacity:.95}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:18px}
+.copy{margin-top:16px;opacity:.7}
+
+/* Search modal */
+.modal{position:fixed;inset:0;display:none;align-items:flex-start;justify-content:center;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);z-index:60;padding:8vh 16px}
+.modal.open{display:flex}
+.modal-card{width:min(800px,96%);border-radius:20px;background:#0f1836;border:1px solid rgba(212,175,55,.25);box-shadow:var(--shadow)}
+.modal-head{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;gap:10px}
+.modal-body{max-height:52vh;overflow:auto}
+.result{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.06);display:block}
+.result:hover{background:rgba(255,255,255,.04)}
+
+/* Reveal Animations */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* Utilities */
+.muted{color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* Responsive */
+@media (max-width: 980px){
+  .hero .wrap{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:1fr 1fr}
+  .grid-4{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .hamburger{display:inline-grid;place-items:center}
+}
+@media (max-width: 620px){
+  .grid-3,.grid-4{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .foot{grid-template-columns:1fr}
+}
+
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand" data-i18n="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>MZ Travel</span>
+      </a>
+      <div class="nav-links">
+        <a href="#services" data-i18n="nav.services">الخدمات</a>
+        <a href="#packages" data-i18n="nav.packages">الباقات</a>
+        <a href="#hajj" data-i18n="nav.hajj">الحج والعمرة</a>
+        <a href="#study" data-i18n="nav.study">الدراسة بالخارج</a>
+        <a href="#contact" data-i18n="nav.contact">تواصل معنا</a>
+      </div>
+      <div class="nav-cta">
+        <button class="btn btn-icon" id="searchBtn" title="Search / بحث" aria-label="Search">
+          <span aria-hidden>🔎</span>
+          <span data-i18n="actions.search">بحث</span>
+        </button>
+        <div class="row">
+          <button class="btn" id="langAr" aria-label="تحويل للعربية">AR</button>
+          <button class="btn" id="langEn" aria-label="Switch to English">EN</button>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+      </div>
+    </div>
+    <div class="container mobile" id="mobileMenu">
+      <a href="#services" data-i18n="nav.services">الخدمات</a>
+      <a href="#packages" data-i18n="nav.packages">الباقات</a>
+      <a href="#hajj" data-i18n="nav.hajj">الحج والعمرة</a>
+      <a href="#study" data-i18n="nav.study">الدراسة بالخارج</a>
+      <a href="#contact" data-i18n="nav.contact">تواصل معنا</a>
+    </div>
+  </nav>  <!-- Hero -->  <header class="hero" id="home">
+    <div class="container wrap">
+      <div>
+        <div class="eyebrow" data-i18n="hero.eyebrow">وكالة سفر وسياحة ملكية</div>
+        <h1 class="headline" data-i18n="hero.title">رحلتك الملكية تبدأ من هنا</h1>
+        <p class="sub" data-i18n="hero.sub">نقدّم كل ما تحتاجه: تأشيرات موثوقة، برامج سياحية فاخرة، حملات حج وعمرة مُعتمدة، وخدمات الالتحاق بالجامعات حول العالم — بخدمة عملاء راقية وتجربة سلسة.</p>
+        <div class="hero-ctas">
+          <a href="#services" class="btn btn-solid" data-i18n="actions.viewServices">استكشف الخدمات</a>
+          <a href="#contact" class="btn" data-i18n="actions.getQuote">اطلب عرض سعر</a>
+        </div>
+        <div class="badges">
+          <span class="badge" data-i18n="hero.badge1">24/7 دعم</span>
+          <span class="badge" data-i18n="hero.badge2">خبرة 10+ سنوات</span>
+          <span class="badge" data-i18n="hero.badge3">آلاف العملاء السعداء</span>
+        </div>
+      </div>
+    <img class="hero-img" src="img.jpeg"  style="max-width: 400px; max-height: 400px;" alt="Luxury travel collage" />
+    </div>
+  </header>  <!-- Services -->  <section id="services" class="reveal">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow" data-i18n="services.eyebrow">الخدمات</div>
+          <h2 class="sec-title" data-i18n="services.title">حلول سفر متكاملة بلمسة ملكية</h2>
+        </div>
+        <p class="sec-sub" data-i18n="services.sub">كل خدمة مُصمَّمة لتسهيل رحلتك من أول خطوة حتى العودة — وثائق، حجوزات، متابعة لحظية، وضمان الجودة.</p>
+      </div>
+      <div class="grid grid-4">
+        <!-- Visas -->
+        <article class="card" data-search="تأشيرات,visa,documents">
+          <div class="icon" aria-hidden="true">📜</div>
+          <h3 data-i18n="svc.visa.title">تأشيرات</h3>
+          <p data-i18n="svc.visa.desc">جميع أنواع التأشيرات (سياحية، عمل، دراسة) مع تدقيق المستندات ومواعيد البصمة.</p>
+          <a href="#visas" class="more" data-i18n="actions.learnMore">المزيد →</a>
+        </article>
+        <!-- Travel -->
+        <article class="card" data-search="سفر,سياحة,travel,tours">
+          <div class="icon" aria-hidden="true">🧳</div>
+          <h3 data-i18n="svc.travel.title">سفر وسياحة</h3>
+          <p data-i18n="svc.travel.desc">حزم فاخرة وفنادق مختارة ونُخبة المرشدين — بسلاسة تامة من الباب إلى الباب.</p>
+          <a href="#packages" class="more" data-i18n="actions.learnMore">المزيد →</a>
+        </article>
+        <!-- Hajj/Umrah -->
+        <article class="card" data-search="حج,عمرة,hajj,umrah">
+          <div class="icon" aria-hidden="true">🕋</div>
+          <h3 data-i18n="svc.hajj.title">حج وعمرة</h3>
+          <p data-i18n="svc.hajj.desc">برامج معتمدة تشمل السكن القريب والنقل المكيّف والإرشاد الديني الكامل.</p>
+          <a href="#hajj" class="more" data-i18n="actions.learnMore">المزيد →</a>
+        </article>
+        <!-- Study -->
+        <article class="card" data-search="دراسة,منح,study,abroad,university">
+          <div class="icon" aria-hidden="true">🎓</div>
+          <h3 data-i18n="svc.study.title">دراسة بالخارج</h3>
+          <p data-i18n="svc.study.desc">قبولات جامعية، منح، تأمين سكن، ومتابعة حتى بدء الدراسة.</p>
+          <a href="#study" class="more" data-i18n="actions.learnMore">المزيد →</a>
+        </article>
+      </div>
+    </div>
+  </section>  <!-- Visas detail -->  <section id="visas" class="reveal">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="visas.title">خدمات التأشيرات الاحترافية</h2>
+        <p class="sec-sub" data-i18n="visas.sub">تحليل حالة كل عميل وتحديد النوع الأنسب وإنشاء قائمة مخصصة بالمستندات المطلوبة وخط زمني واضح.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3 data-i18n="visas.item1.title">تأشيرات سياحية</h3>
+          <p data-i18n="visas.item1.desc">حجز مواعيد، خطابات تعريف وسكن، وتأمين طبي للسفر.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="visas.item2.title">تأشيرات عمل ودراسة</h3>
+          <p data-i18n="visas.item2.desc">تنسيق القبول والعقود وخطط الوصول والاستقبال من المطار.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="visas.item3.title">استشارات ورفض سابق</h3>
+          <p data-i18n="visas.item3.desc">مراجعة أسباب الرفض وإعادة بناء ملف قوي مع خطاب توضيحي.</p>
+        </div>
+      </div>
+    </div>
+  </section>  <!-- Packages / Travel -->  <section id="packages" class="reveal">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="packages.title">باقات سفر مُختارة</h2>
+        <p class="sec-sub" data-i18n="packages.sub">وجهات فاخرة مع مرونة التخصيص — اختر التوقيت والمستوى والخدمات الإضافية.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card pkg" data-search="دبي,إمارات,خليج,dubai">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1546412414-8035e1776c9a?q=80&w=1400&auto=format&fit=crop');background-size:cover;background-position:center"></div>
+          <h3>Dubai Gold Escape</h3>
+          <p class="muted" data-i18n="packages.p1">4 ليالٍ فندق 5★ + جولات خاصة + تأشيرة.</p>
+          <div class="row"><span class="price">$899</span> <a href="#contact" class="more" data-i18n="actions.bookNow">احجز الآن →</a></div>
+        </div>
+        <div class="card pkg" data-search="تركيا,اسطنبول,turkey,istanbul">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1400&auto=format&fit=crop');background-size:cover;background-position:center"></div>
+          <h3>Istanbul Heritage</h3>
+          <p class="muted" data-i18n="packages.p2">5 ليالٍ مع مرشد عربي وزيارة البوسفور.</p>
+          <div class="row"><span class="price">$790</span> <a href="#contact" class="more" data-i18n="actions.bookNow">احجز الآن →</a></div>
+        </div>
+        <div class="card pkg" data-search="ماليزيا,كوالالمبور,malaysia">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1400&auto=format&fit=crop');background-size:cover;background-position:center"></div>
+          <h3>Kuala Luxe Retreat</h3>
+          <p class="muted" data-i18n="packages.p3">6 ليالٍ عائلية + ترفيه وحدائق.</p>
+          <div class="row"><span class="price">$950</span> <a href="#contact" class="more" data-i18n="actions.bookNow">احجز الآن →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>  <!-- Hajj & Umrah -->  <section id="hajj" class="reveal">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="hajj.title">برامج الحج والعمرة</h2>
+        <p class="sec-sub" data-i18n="hajj.sub">حملات معتمدة تشمل سكنًا قريبًا من الحرم، نقلًا مريحًا، وجدولًا منظّمًا بقيادة مُشرفين ذوي خبرة.</p>
+      </div>
+      <div class="timeline">
+        <div class="step">
+          <div class="num">1</div>
+          <div>
+            <h3 data-i18n="hajj.step1.title">التسجيل والتحقق</h3>
+            <p data-i18n="hajj.step1.desc">تأكيد البيانات وإصدار التصاريح والتطعيمات المطلوبة.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div>
+            <h3 data-i18n="hajj.step2.title">السكن والنقل</h3>
+            <p data-i18n="hajj.step2.desc">فنادق قريبة وحافلات حديثة مكيّفة مع خدمة استقبال.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div>
+            <h3 data-i18n="hajj.step3.title">الإرشاد والبرنامج</h3>
+            <p data-i18n="hajj.step3.desc">مشرفون مؤهلون وبرنامج زمني واضح للمناسك.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>  <!-- Study Abroad -->  <section id="study" class="reveal">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="study.title">الدراسة بالخارج</h2>
+        <p class="sec-sub" data-i18n="study.sub">من اختيار التخصص والجامعة إلى التأشيرة والسكن — فريقنا يتولى كل التفاصيل.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3 data-i18n="study.item1.title">اختيار الوجهة</h3>
+          <p data-i18n="study.item1.desc">جلسة استشارية لتحليل الميزانية واللغة والفرص.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="study.item2.title">القبولات والمنح</h3>
+          <p data-i18n="study.item2.desc">تجهيز ملفات قوية والتقديم على منح مناسبة.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="study.item3.title">التأشيرة والسكن</h3>
+          <p data-i18n="study.item3.desc">مواعيد السفارات، التأمين، وحلول سكن آمنة.</p>
+        </div>
+      </div>
+    </div>
+  </section>  <!-- Stats -->  <section id="stats" class="reveal">
+    <div class="container">
+      <div class="stats">
+        <div class="stat">
+          <div class="val" data-count="12">0</div>
+          <div class="muted" data-i18n="stats.partners">شريك عالمي</div>
+        </div>
+        <div class="stat">
+          <div class="val" data-count="1200">0</div>
+          <div class="muted" data-i18n="stats.clients">عميل وأكثر</div>
+        </div>
+        <div class="stat">
+          <div class="val" data-count="10000">0</div>
+          <div class="muted" data-i18n="stats.followers">متابع على المنصات</div>
+        </div>
+        <div class="stat">
+          <div class="val" data-count="24">0</div>
+          <div class="muted" data-i18n="stats.support">ساعة دعم</div>
+        </div>
+      </div>
+    </div>
+  </section>  <!-- Testimonials & CTA -->  <section id="testimonials" class="reveal">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="testimonials.title">قالوا عنّا</h2>
+        <p class="sec-sub" data-i18n="testimonials.sub">آراء حقيقية من عملائنا بعد رحلات فاخرة وتجارب سلسة.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <p class="quote" data-i18n="testimonials.q1">“خدمة سريعة وتنظيم راقٍ، نعم الاختيار.”</p>
+          <div class="muted">— Ahmed, DXB</div>
+        </div>
+        <div class="card">
+          <p class="quote" data-i18n="testimonials.q2">“حملة عمرة ممتازة، كل شيء كان ميسّرًا ومريحًا.”</p>
+          <div class="muted">— Sara, KSA</div>
+        </div>
+        <div class="card">
+          <p class="quote" data-i18n="testimonials.q3">“ساعدوني في قبول جامعي وتيسير التأشيرة بسرعة.”</p>
+          <div class="muted">— Yassin, TR</div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <a href="#contact" class="btn btn-solid" data-i18n="actions.contactNow">تواصل الآن</a>
+        <span class="note" data-i18n="testimonials.note">نؤمن أن التفاصيل الصغيرة تصنع الفرق الكبير.</span>
+      </div>
+    </div>
+  </section>  <!-- Contact -->  <section id="contact" class="reveal">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="contact.title">تواصل معنا</h2>
+        <p class="sec-sub" data-i18n="contact.sub">راسلنا لأي استفسار أو لطلب عرض سعر مخصص — فريقنا يرد خلال دقائق.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card" style="grid-column: span 2;">
+          <form id="contactForm" novalidate>
+            <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+              <input type="text" name="name" placeholder="الاسم الكامل" data-i18n-placeholder="contact.name" required>
+              <input type="email" name="email" placeholder="البريد الإلكتروني" data-i18n-placeholder="contact.email" required>
+            </div>
+            <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+              <label for="serviceSelect" class="note" data-i18n="contact.service">اختر الخدمة</label>
+              <select id="serviceSelect" name="service" required title="اختر الخدمة">
+                <option value="" data-i18n="contact.service">اختر الخدمة</option>
+                <option value="visa" data-i18n="svc.visa.title">تأشيرات</option>
+                <option value="travel" data-i18n="svc.travel.title">سفر وسياحة</option>
+                <option value="hajj" data-i18n="svc.hajj.title">حج وعمرة</option>
+                <option value="study" data-i18n="svc.study.title">دراسة بالخارج</option>
+              </select>
+              <input type="tel" name="phone" placeholder="رقم الهاتف" data-i18n-placeholder="contact.phone" required>
+            </div>
+            <textarea name="message" placeholder="اكتب رسالتك.." data-i18n-placeholder="contact.message" required></textarea>
+            <div class="row">
+              <button class="btn btn-solid" type="submit" data-i18n="actions.send">إرسال</button>
+              <span class="note" id="formNote"></span>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <h3 data-i18n="contact.info">معلومات التواصل</h3>
+          <p>WhatsApp: <a href="https://wa.me/0000000000" target="_blank" rel="noopener">+0000000000</a></p>
+          <p>Email: <a href="mailto:info@mz-travel.com">info@mz-travel.com</a></p>
+          <p data-i18n="contact.hours">الدوام: يوميًا 9ص–9م</p>
+          <div class="note" data-i18n="contact.address">العنوان: الخرطوم — السودان (مثال)</div>
+        </div>
+      </div>
+    </div>
+  </section>  <!-- Footer -->  <footer>
+    <div class="container">
+      <div class="foot">
+        <div>
+          <div class="brand"><div class="logo"></div><strong>MZ Travel</strong></div>
+          <p class="note" data-i18n="footer.mission">نصنع تجارب سفر فاخرة وموثوقة تُحاكي أسلوب حياتك.</p>
+        </div>
+        <div>
+          <h4 data-i18n="footer.company">الشركة</h4>
+          <a href="#services" class="note" data-i18n="nav.services">الخدمات</a><br>
+          <a href="#packages" class="note" data-i18n="nav.packages">الباقات</a>
+        </div>
+        <div>
+          <h4 data-i18n="footer.support">الدعم</h4>
+          <a href="#contact" class="note" data-i18n="footer.contact">اتصل بنا</a><br>
+          <a href="#" class="note" data-i18n="footer.faq">الأسئلة الشائعة</a>
+        </div>
+        <div>
+          <h4 data-i18n="footer.follow">تابعنا</h4>
+          <div class="row">
+            <a class="btn" href="#" aria-label="Facebook"></a>
+            <a class="btn" href="#" aria-label="Instagram"></a>
+            <a class="btn" href="#" aria-label="LinkedIn"></a>
+          </div>
+        </div>
+      </div>
+      <div class="copy">© <span id="year"></span> MZ Travel. <span data-i18n="footer.rights">جميع الحقوق محفوظة.</span></div>
+    </div>
+  </footer>  <!-- Search Modal -->  <div class="modal" id="searchModal" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <input id="searchInput" type="text" placeholder="ابحث عن خدمة أو قسم… ( / )" style="flex:1" />
+        <button class="btn" id="closeSearch">✕</button>
+      </div>
+      <div class="modal-body" id="results"></div>
+    </div>
+  </div>  <script>
+    // ===== Helpers =====
+    const $ = (s,root=document)=>root.querySelector(s);
+    const $$ = (s,root=document)=>[...root.querySelectorAll(s)];
+
+    // ===== Mobile Menu =====
+    const hamburger = $('#hamburger');
+    const mobileMenu = $('#mobileMenu');
+    hamburger.addEventListener('click',()=>mobileMenu.classList.toggle('open'));
+
+    // ===== Year =====
+    $('#year').textContent = new Date().getFullYear();
+
+    // ===== Scroll Reveal =====
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}
+      })
+    },{threshold:.12});
+    $$('.reveal').forEach(el=>observer.observe(el));
+
+    // ===== Count Up =====
+    const countObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(!e.isIntersecting) return;
+        const el = e.target; const target = +el.dataset.count; let cur = 0; const step = Math.ceil(target/60);
+        const int = setInterval(()=>{cur += step; if(cur>=target){cur=target; clearInterval(int)} el.textContent = cur.toLocaleString() }, 20);
+        countObserver.unobserve(el);
+      })
+    },{threshold:.4});
+    $$('.val[data-count]').forEach(el=>countObserver.observe(el));
+
+    // ===== Search Modal =====
+    const searchBtn = $('#searchBtn');
+    const searchModal = $('#searchModal');
+    const closeSearch = $('#closeSearch');
+    const searchInput = $('#searchInput');
+    const results = $('#results');
+
+    const index = [
+      {label:'الخدمات',href:'#services',tags:'services'},
+      {label:'تأشيرات',href:'#visas',tags:'visa'},
+      {label:'الباقات',href:'#packages',tags:'packages travel'},
+      {label:'الحج والعمرة',href:'#hajj',tags:'hajj umrah'},
+      {label:'الدراسة بالخارج',href:'#study',tags:'study abroad'},
+      {label:'تواصل معنا',href:'#contact',tags:'contact'},
+    ];
+
+    function openSearch(){ searchModal.classList.add('open'); results.innerHTML=''; searchInput.value=''; searchInput.focus(); renderResults(index) }
+    function closeSearchModal(){ searchModal.classList.remove('open') }
+    function renderResults(list){
+      results.innerHTML = list.map(i=>`<a class="result" href="${i.href}">${i.label}</a>`).join('') || `<div class="result">لا نتائج</div>`;
+    }
+
+    searchBtn.addEventListener('click', openSearch);
+    closeSearch.addEventListener('click', closeSearchModal);
+    searchModal.addEventListener('click', (e)=>{ if(e.target===searchModal) closeSearchModal() })
+    document.addEventListener('keydown', (e)=>{ if(e.key==='/' && !/input|textarea/i.test(document.activeElement.tagName)){ e.preventDefault(); openSearch() } if(e.key==='Escape') closeSearchModal() })
+    searchInput.addEventListener('input',()=>{
+      const q = searchInput.value.trim().toLowerCase();
+      if(!q) return renderResults(index);
+      const list = index.filter(i=> (i.label+i.tags).toLowerCase().includes(q));
+      renderResults(list);
+    });
+
+    // ===== i18n (AR/EN) =====
+    const dict = {
+      ar:{
+        brand:'MZ Travel',
+        'nav.services':'الخدمات','nav.packages':'الباقات','nav.hajj':'الحج والعمرة','nav.study':'الدراسة بالخارج','nav.contact':'تواصل معنا',
+        'hero.eyebrow':'وكالة سفر وسياحة ملكية','hero.title':'رحلتك الملكية تبدأ من هنا','hero.sub':'نقدّم كل ما تحتاجه: تأشيرات موثوقة، برامج سياحية فاخرة، حملات حج وعمرة مُعتمدة، وخدمات الالتحاق بالجامعات حول العالم — بخدمة عملاء راقية وتجربة سلسة.',
+        'actions.viewServices':'استكشف الخدمات','actions.getQuote':'اطلب عرض سعر','hero.badge1':'24/7 دعم','hero.badge2':'خبرة 10+ سنوات','hero.badge3':'آلاف العملاء السعداء','actions.search':'بحث','actions.learnMore':'المزيد →','actions.bookNow':'احجز الآن →','actions.contactNow':'تواصل الآن','actions.send':'إرسال',
+        'services.eyebrow':'الخدمات','services.title':'حلول سفر متكاملة بلمسة ملكية','services.sub':'كل خدمة مُصمَّمة لتسهيل رحلتك من أول خطوة حتى العودة — وثائق، حجوزات، متابعة لحظية، وضمان الجودة.',
+        'svc.visa.title':'تأشيرات','svc.visa.desc':'جميع أنواع التأشيرات (سياحية، عمل، دراسة) مع تدقيق المستندات ومواعيد البصمة.',
+        'svc.travel.title':'سفر وسياحة','svc.travel.desc':'حزم فاخرة وفنادق مختارة ونُخبة المرشدين — بسلاسة تامة من الباب إلى الباب.',
+        'svc.hajj.title':'حج وعمرة','svc.hajj.desc':'برامج معتمدة تشمل السكن القريب والنقل المكيّف والإرشاد الديني الكامل.',
+        'svc.study.title':'دراسة بالخارج','svc.study.desc':'قبولات جامعية، منح، تأمين سكن، ومتابعة حتى بدء الدراسة.',
+        'visas.title':'خدمات التأشيرات الاحترافية','visas.sub':'تحليل حالة كل عميل وتحديد النوع الأنسب وإنشاء قائمة مخصصة بالمستندات المطلوبة وخط زمني واضح.',
+        'visas.item1.title':'تأشيرات سياحية','visas.item1.desc':'حجز مواعيد، خطابات تعريف وسكن، وتأمين طبي للسفر.',
+        'visas.item2.title':'تأشيرات عمل ودراسة','visas.item2.desc':'تنسيق القبول والعقود وخطط الوصول والاستقبال من المطار.',
+        'visas.item3.title':'استشارات ورفض سابق','visas.item3.desc':'مراجعة أسباب الرفض وإعادة بناء ملف قوي مع خطاب توضيحي.',
+        'packages.title':'باقات سفر مُختارة','packages.sub':'وجهات فاخرة مع مرونة التخصيص — اختر التوقيت والمستوى والخدمات الإضافية.',
+        'packages.p1':'4 ليالٍ فندق 5★ + جولات خاصة + تأشيرة.',
+        'packages.p2':'5 ليالٍ مع مرشد عربي وزيارة البوسفور.',
+        'packages.p3':'6 ليالٍ عائلية + ترفيه وحدائق.',
+        'hajj.title':'برامج الحج والعمرة','hajj.sub':'حملات معتمدة تشمل سكنًا قريبًا من الحرم، نقلًا مريحًا، وجدولًا منظّمًا بقيادة مُشرفين ذوي خبرة.',
+        'hajj.step1.title':'التسجيل والتحقق','hajj.step1.desc':'تأكيد البيانات وإصدار التصاريح والتطعيمات المطلوبة.',
+        'hajj.step2.title':'السكن والنقل','hajj.step2.desc':'فنادق قريبة وحافلات حديثة مكيّفة مع خدمة استقبال.',
+        'hajj.step3.title':'الإرشاد والبرنامج','hajj.step3.desc':'مشرفون مؤهلون وبرنامج زمني واضح للمناسك.',
+        'study.title':'الدراسة بالخارج','study.sub':'من اختيار التخصص والجامعة إلى التأشيرة والسكن — فريقنا يتولى كل التفاصيل.',
+        'study.item1.title':'اختيار الوجهة','study.item1.desc':'جلسة استشارية لتحليل الميزانية واللغة والفرص.',
+        'study.item2.title':'القبولات والمنح','study.item2.desc':'تجهيز ملفات قوية والتقديم على منح مناسبة.',
+        'study.item3.title':'التأشيرة والسكن','study.item3.desc':'مواعيد السفارات، التأمين، وحلول سكن آمنة.',
+        'stats.partners':'شريك عالمي','stats.clients':'عميل وأكثر','stats.followers':'متابع على المنصات','stats.support':'ساعة دعم',
+        'testimonials.title':'قالوا عنّا','testimonials.sub':'آراء حقيقية من عملائنا بعد رحلات فاخرة وتجارب سلسة.','testimonials.q1':'“خدمة سريعة وتنظيم راقٍ، نعم الاختيار.”','testimonials.q2':'“حملة عمرة ممتازة، كل شيء كان ميسّرًا ومريحًا.”','testimonials.q3':'“ساعدوني في قبول جامعي وتيسير التأشيرة بسرعة.”','testimonials.note':'نؤمن أن التفاصيل الصغيرة تصنع الفرق الكبير.',
+        'contact.title':'تواصل معنا','contact.sub':'راسلنا لأي استفسار أو لطلب عرض سعر مخصص — فريقنا يرد خلال دقائق.','contact.name':'الاسم الكامل','contact.email':'البريد الإلكتروني','contact.phone':'رقم الهاتف','contact.message':'اكتب رسالتك..','contact.info':'معلومات التواصل','contact.hours':'الدوام: يوميًا 9ص–9م','contact.address':'العنوان: الخرطوم — السودان (مثال)',
+        'footer.mission':'نصنع تجارب سفر فاخرة وموثوقة تُحاكي أسلوب حياتك.','footer.company':'الشركة','footer.support':'الدعم','footer.contact':'اتصل بنا','footer.faq':'الأسئلة الشائعة','footer.follow':'تابعنا','footer.rights':'جميع الحقوق محفوظة.'
+      },
+      en:{
+        brand:'MZ Travel',
+        'nav.services':'Services','nav.packages':'Packages','nav.hajj':'Hajj & Umrah','nav.study':'Study Abroad','nav.contact':'Contact',
+        'hero.eyebrow':'Royal Travel Agency','hero.title':'Your Royal Journey Starts Here','hero.sub':'We handle everything: reliable visas, luxury tours, certified Hajj & Umrah programs, and global university admissions — with premium support and a seamless experience.',
+        'actions.viewServices':'Explore Services','actions.getQuote':'Get a Quote','hero.badge1':'24/7 Support','hero.badge2':'10+ Years of Expertise','hero.badge3':'Thousands of Happy Clients','actions.search':'Search','actions.learnMore':'Learn more →','actions.bookNow':'Book now →','actions.contactNow':'Contact now','actions.send':'Send',
+        'services.eyebrow':'Services','services.title':'End‑to‑End Travel, Royal Touch','services.sub':'Each service is crafted to simplify your journey — documents, bookings, live follow‑ups, and quality assurance.',
+        'svc.visa.title':'Visas','svc.visa.desc':'All visa types (tourist, work, study) with document checks and biometrics scheduling.',
+        'svc.travel.title':'Travel & Tours','svc.travel.desc':'Luxury packages, curated hotels, and top guides — door‑to‑door ease.',
+        'svc.hajj.title':'Hajj & Umrah','svc.hajj.desc':'Accredited programs with close lodging, air‑conditioned transport, and full guidance.',
+        'svc.study.title':'Study Abroad','svc.study.desc':'Admissions, scholarships, housing, and onboarding.',
+        'visas.title':'Professional Visa Services','visas.sub':'We analyze your case, choose the best type, produce a custom checklist, and give you a clear timeline.',
+        'visas.item1.title':'Tourist Visas','visas.item1.desc':'Appointments, support letters, lodging proof, and travel insurance.',
+        'visas.item2.title':'Work & Study Visas','visas.item2.desc':'Coordinate admissions/contracts and arrival plans with airport pickup.',
+        'visas.item3.title':'Advisory & Rejections','visas.item3.desc':'Review refusal reasons and rebuild a strong file with a cover letter.',
+        'packages.title':'Featured Packages','packages.sub':'Luxury destinations with flexible customization — choose timing, tier, and add‑ons.',
+        'packages.p1':'4 nights 5★ hotel + private tours + visa.',
+        'packages.p2':'5 nights with Arabic guide and Bosphorus cruise.',
+        'packages.p3':'6 family nights + attractions and parks.',
+        'hajj.title':'Hajj & Umrah Programs','hajj.sub':'Accredited campaigns: near‑Haram hotels, comfortable transport, and expert supervisors.',
+        'hajj.step1.title':'Registration & Checks','hajj.step1.desc':'Verify data, issue permits, and required vaccinations.',
+        'hajj.step2.title':'Stay & Transport','hajj.step2.desc':'Close hotels and modern A/C buses with meet‑and‑greet.',
+        'hajj.step3.title':'Guidance & Schedule','hajj.step3.desc':'Qualified supervisors and a clear timetable for rituals.',
+        'study.title':'Study Abroad','study.sub':'From choosing a major and university to visa and housing — our team handles it all.',
+        'study.item1.title':'Choose Destination','study.item1.desc':'Advisory session for budget, language, and opportunities.',
+        'study.item2.title':'Admissions & Scholarships','study.item2.desc':'Build strong files and apply to suitable grants.',
+        'study.item3.title':'Visa & Housing','study.item3.desc':'Embassy appointments, insurance, and safe housing.',
+        'stats.partners':'Global Partners','stats.clients':'Clients & Counting','stats.followers':'Followers','stats.support':'Hours Support',
+        'testimonials.title':'What Clients Say','testimonials.sub':'Real opinions after luxury trips and smooth experiences.','testimonials.q1':'“Fast service and classy organization — the right choice.”','testimonials.q2':'“Excellent Umrah campaign; everything was easy and comfortable.”','testimonials.q3':'“They got me admission and a visa quickly.”','testimonials.note':'Small details make a big difference.',
+        'contact.title':'Contact Us','contact.sub':'Message us for any inquiry or a custom quote — we reply within minutes.','contact.name':'Full name','contact.email':'Email address','contact.phone':'Phone number','contact.message':'Write your message..','contact.info':'Contact Info','contact.hours':'Hours: Daily 9am–9pm','contact.address':'Address: Khartoum — Sudan (sample)',
+        'footer.mission':'We craft luxury, reliable travel experiences for your lifestyle.','footer.company':'Company','footer.support':'Support','footer.contact':'Contact','footer.faq':'FAQ','footer.follow':'Follow us','footer.rights':'All rights reserved.'
+      }
+    };
+
+    function setLang(lang){
+      const isAr = lang==='ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      // Replace innerText
+      $$('[data-i18n]').forEach(el=>{
+        const key = el.getAttribute('data-i18n');
+        if(dict[lang][key]) el.textContent = dict[lang][key];
+      });
+      // Replace placeholders
+      $$('[data-i18n-placeholder]').forEach(el=>{
+        const key = el.getAttribute('data-i18n-placeholder');
+        if(dict[lang][key]) el.placeholder = dict[lang][key];
+      });
+    }
+
+    $('#langAr').addEventListener('click',()=>setLang('ar'));
+    $('#langEn').addEventListener('click',()=>setLang('en'));
+
+    // Default to Arabic on load
+    setLang('ar');
+
+    // ===== Form handling (front‑end only demo) =====
+    const form = $('#contactForm');
+    const formNote = $('#formNote');
+    form.addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      const ok = data.name && data.email && data.phone && data.service && data.message;
+      if(!ok){ formNote.textContent = document.documentElement.lang==='ar' ? 'أكمل الحقول المطلوبة.' : 'Please fill all required fields.'; formNote.style.color='var(--error)'; return; }
+      form.reset();
+      formNote.textContent = document.documentElement.lang==='ar' ? 'تم الإرسال، سنعاود الاتصال قريبًا.' : 'Sent! We will get back to you shortly.';
+      formNote.style.color='var(--success)';
+    });
+  </script></body>
+</html>
